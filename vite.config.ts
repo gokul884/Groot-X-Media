@@ -59,6 +59,7 @@ export default defineConfig(() => {
           blogPost: path.resolve(__dirname, 'blog-post.html'),
           blog: path.resolve(__dirname, 'blog.html'),
           testimonials: path.resolve(__dirname, 'testimonials.html'),
+          courses: path.resolve(__dirname, 'courses.html'),
         },
         output: {
           manualChunks(id) {

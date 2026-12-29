@@ -87,7 +87,8 @@ async function startServer() {
     '/testimonials.html',
     '/contact.html',
     '/design-system.html',
-    '/blog-post.html'
+    '/blog-post.html',
+    '/courses.html'
   ], (req, res) => {
     if (req.path === '/blogs' || req.path === '/blogs.html' || req.path === '/blog.html') {
       return res.redirect(301, '/blog' + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''));
@@ -105,6 +106,7 @@ async function startServer() {
     '/contact': '/contact.html',
     '/design-system': '/design-system.html',
     '/blog-post': '/blog-post.html',
+    '/courses': '/courses.html',
   };
 
   app.use((req, res, next) => {
@@ -114,6 +116,23 @@ async function startServer() {
     next();
   });
 
+
+  // Brochure download API endpoint
+  app.get('/api/download-brochure', (req, res) => {
+    const pdfPath = path.join(process.cwd(), 'public', 'assets', 'aistudio', '3_FOLD_BROCHURE-_GXM_COUSRE_STRUCTURE_a2cc641f.pdf');
+    if (fs.existsSync(pdfPath)) {
+      const stat = fs.statSync(pdfPath);
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Length', stat.size);
+      res.setHeader('Accept-Ranges', 'bytes');
+      const disposition = req.query.view === 'inline' ? 'inline' : 'attachment';
+      res.setHeader('Content-Disposition', `${disposition}; filename="Groot_X_Academy_Course_Brochure.pdf"`);
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      fs.createReadStream(pdfPath).pipe(res);
+    } else {
+      res.status(404).send('Brochure PDF not found.');
+    }
+  });
 
   // Serve static assets from public directory immediately with efficient caching headers
   app.use(express.static(path.join(process.cwd(), "public"), {
