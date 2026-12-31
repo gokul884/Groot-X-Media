@@ -391,6 +391,15 @@ async function startServer() {
       avatarUrl: "/luxewalls.webp",
       photoUrl: "/Testimonials/Images/test_luxewall_img.png",
       type: "photo"
+    },
+    {
+      id: "yogurt-factory-success",
+      name: "Yogurt Factory",
+      role: "Healthy Dairy & Beverage Brand",
+      avatar: "YF",
+      avatarColor: "a2",
+      photoUrl: "/Testimonials/Images/yogurt_factory.webp",
+      type: "photo"
     }
   ];
 
